@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Engine.StateMachine.Tests/Engine.StateMachine.Tests.csproj" />
+  <Project Path="Engine.StateMachine/Engine.StateMachine.csproj" />
+</Solution>
