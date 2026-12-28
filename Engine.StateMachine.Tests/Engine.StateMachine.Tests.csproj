@@ -18,4 +18,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Engine.StateMachine\Engine.StateMachine.csproj" />
+  </ItemGroup>
+
 </Project>
