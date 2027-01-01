@@ -36,11 +36,21 @@ public enum DecisionEvent
 }
 
 /// <summary>
+/// Explicit error classification for failed transitions.
+/// </summary>
+public enum TransitionErrorCode
+{
+    IllegalTransition,
+    TerminalState
+}
+
+/// <summary>
 /// Explicit typed error for illegal transitions (no silent catch-alls).
 /// </summary>
 public sealed record TransitionError(
     DecisionState From,
     DecisionEvent Event,
+    TransitionErrorCode Code,
     string Reason);
 
 /// <summary>
@@ -67,6 +77,11 @@ public readonly record struct TransitionResult
     }
 
     public static TransitionResult Ok(DecisionState nextState) => new(nextState);
-    public static TransitionResult Fail(DecisionState from, DecisionEvent evt, string reason)
-        => new(new TransitionError(from, evt, reason));
+
+    public static TransitionResult Fail(
+        DecisionState from,
+        DecisionEvent evt,
+        TransitionErrorCode code,
+        string reason)
+        => new(new TransitionError(from, evt, code, reason));
 }
